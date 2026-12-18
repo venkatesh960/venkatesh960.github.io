@@ -18,6 +18,9 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth;
 }
 
@@ -91,6 +94,7 @@ h1, h2, h3 {
 .gradient-text {
   background: linear-gradient(135deg, #fff 30%, var(--accent-color) 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -305,6 +309,41 @@ section {
 
 .skill-card { padding: 2.5rem; }
 
+/* Languages Bar */
+.languages-bar {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.languages-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-color);
+}
+
+.language-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.language-pill {
+  background: rgba(0, 242, 255, 0.08);
+  color: var(--text-main);
+  border: 1px solid rgba(0, 242, 255, 0.24);
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 /* Projects Grid */
 .projects-grid {
   display: grid;
@@ -322,6 +361,7 @@ section {
 .project-tags {
   display: flex;
   gap: 0.5rem;
+  flex-wrap: wrap;
   margin-bottom: 1.5rem;
 }
 
@@ -343,6 +383,7 @@ section {
 }
 
 .project-link {
+  align-self: flex-start;
   color: var(--accent-color);
   text-decoration: none;
   font-weight: 700;
@@ -375,6 +416,8 @@ section {
 
 .modal-content {
   max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
   width: 100%;
   padding: 3rem;
   position: relative;
@@ -395,6 +438,7 @@ section {
   bottom: 2rem; right: 2rem;
   width: 65px; height: 65px;
   border-radius: 50%;
+  border: none;
   background: radial-gradient(circle at 30% 30%, #8ffbff, var(--accent-color) 55%, #00aab5 100%);
   color: #000;
   display: flex; align-items: center; justify-content: center;
@@ -416,7 +460,7 @@ section {
   width: 410px; 
   height: 600px;
   max-height: calc(100vh - 4rem); /* Responsive limit: ensures it never goes off-screen */
-  z-index: 2000;
+  z-index: 2001;
   display: none;
   flex-direction: column;
   overflow: hidden;
@@ -654,7 +698,22 @@ section {
 @media (max-width: 768px) {
   .about-grid { grid-template-columns: 1fr; }
   header h1 { font-size: 3rem; }
-  .chat-window { width: 90%; right: 5%; left: 5%; bottom: 8rem; }
+  .chat-window { width: auto; right: 1rem; left: 1rem; bottom: 1rem; max-height: calc(100dvh - 2rem); }
+  nav { max-width: calc(100vw - 1.5rem); }
+  .nav-inner { overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-link { padding: 0.5rem 0.85rem; font-size: 0.75rem; }
+  .container { padding: 0 1.25rem; }
+  .exp-header { flex-direction: column; gap: 0.5rem; }
+  .experience-item, .project-card, .modal-content { padding: 1.75rem; }
+  .contact-links { padding: 2rem !important; gap: 1rem; }
+  .contact-item { width: 100%; justify-content: center; padding: 1rem 1.5rem; }
+  #skills { padding: 60px 20px !important; }
+  .languages-bar { flex-direction: column; align-items: flex-start; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  #customCursor { display: none !important; }
 }
 /* Contact Links Styling */
 .contact-links {
